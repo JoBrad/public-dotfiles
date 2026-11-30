@@ -54,6 +54,14 @@
 - Require shellcheck and syntax checks (bash -n or zsh -n) for changed shell files before merge.
 - Wrap prompt/UI features so non-interactive shells (CI, scripts, ssh commands) skip unnecessary initialization.
 
+# Versioning
+
+- Every PR includes a version increment. Follow Semantic Versioning: patch for fixes, minor for new features, major for breaking changes.
+- The version increment updates both of these with the new version's entry:
+  - `CHANGELOG.md`: a new `## [X.Y.Z] - YYYY-MM-DD` section in Keep a Changelog format, above the previous release.
+  - `README.md`: the same entry at the top of the `# Changelog` section.
+- After the PR merges, tag the commit the merge produced on `main` with an annotated tag named `vX.Y.Z`, with the message `Release vX.Y.Z - <one-line summary>`. Never tag a commit on the PR branch: squash and rebase merges leave that commit out of `main`'s history.
+
 # Other tools
 
 Look in the `.agents/skills` directory for any skills that should be loaded.
