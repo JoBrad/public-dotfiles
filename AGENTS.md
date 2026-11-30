@@ -60,7 +60,7 @@
 - The version increment updates both of these with the new version's entry:
   - `CHANGELOG.md`: a new `## [X.Y.Z] - YYYY-MM-DD` section in Keep a Changelog format, above the previous release.
   - `README.md`: the same entry at the top of the `# Changelog` section.
-- Tag the version increment commit with an annotated tag named `vX.Y.Z`, with the message `Release vX.Y.Z - <one-line summary>`. Push the tag along with the branch.
+- After the PR merges, tag the commit the merge produced on `main` with an annotated tag named `vX.Y.Z`, with the message `Release vX.Y.Z - <one-line summary>`. Never tag a commit on the PR branch: squash and rebase merges leave that commit out of `main`'s history.
 
 # Other tools
 
