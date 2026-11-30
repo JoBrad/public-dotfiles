@@ -61,6 +61,17 @@ For detailed configuration and feature lists for each shell, see:
 
 See [CHANGELOG.md](./CHANGELOG.md) for a complete version history.
 
+## [1.4.0] - 2026-11-30
+
+### Added
+- pre-commit hooks installed through devbox: gitleaks, shellcheck for bash files, zsh syntax check, and a CHANGELOG version check
+- `.github/scripts/check-changelog-version.sh` to enforce CHANGELOG.md as the source of truth for release versions
+- PR check workflow that requires exactly one new, untagged CHANGELOG version per PR
+- Release workflow that tags each merge to `main` with its CHANGELOG version and creates a GitHub release
+
+### Documentation
+- Versioning rules in AGENTS.md: every PR increments the version, and the merged commit on `main` gets the tag
+
 ## [1.3.0] - 2026-11-25
 
 ### Added

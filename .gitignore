@@ -6,6 +6,9 @@ Thumbs.db
 !/.editorconfig
 !/devbox.json
 !/devbox.lock
+!/.pre-commit-config.yaml
+!/.github/
+!/.github/**
 !/install.sh
 !/.agents/
 !/.agents/**

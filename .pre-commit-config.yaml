@@ -1,0 +1,30 @@
+# Installed by devbox's init_hook. Run every hook by hand with:
+#   devbox run -- pre-commit run --all-files
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1
+    hooks:
+      - id: shellcheck
+        # shellcheck does not parse zsh, and this release's hook does not exclude it
+        exclude_types: [zsh]
+
+  - repo: local
+    hooks:
+      # zsh -n checks only its first file argument, so loop over each file
+      - id: zsh-syntax
+        name: zsh syntax check
+        entry: sh -c 'rc=0; for f; do zsh -n "$f" || rc=1; done; exit $rc' --
+        language: system
+        types: [zsh]
+
+      - id: changelog-version
+        name: changelog version check
+        entry: .github/scripts/check-changelog-version.sh hook
+        language: script
+        files: ^(CHANGELOG|README)\.md$
+        pass_filenames: false
