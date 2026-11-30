@@ -21,3 +21,10 @@ repos:
         entry: sh -c 'rc=0; for f; do zsh -n "$f" || rc=1; done; exit $rc' --
         language: system
         types: [zsh]
+
+      - id: changelog-version
+        name: changelog version check
+        entry: .github/scripts/check-changelog-version.sh hook
+        language: script
+        files: ^(CHANGELOG|README)\.md$
+        pass_filenames: false
