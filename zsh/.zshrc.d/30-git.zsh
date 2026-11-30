@@ -37,12 +37,16 @@ if [[ -s "${_gitcmd}" ]]; then
     git fetch --all --prune || return
 
     local branches branch answer
+    local -a gone
     branches=$(LC_ALL=C git for-each-ref \
       --format='%(if:equals=[gone])%(upstream:track)%(then)%(refname:short)%(end)' \
       refs/heads) || return
-    [[ -n "${branches}" ]] || return 0
+    # for-each-ref prints a blank line for every branch that is not gone
+    gone=("${(@f)branches}")
+    gone=(${gone:#})
+    (( ${#gone} )) || return 0
 
-    for branch in "${(@f)branches}"; do
+    for branch in "${gone[@]}"; do
       printf "Force-delete local branch '%s' (upstream gone)? [y/N] " "${branch}" >&2
       if ! IFS= read -r answer; then
         printf '\ngfap: could not read confirmation; stopped without deleting %s\n' "${branch}" >&2
