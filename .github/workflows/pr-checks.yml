@@ -1,0 +1,22 @@
+name: PR checks
+
+on:
+  pull_request:
+    branches: [main]
+  # Runs in repos with a merge queue; ignored elsewhere
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  version-check:
+    name: version-check
+    runs-on: ubuntu-latest
+    steps:
+      # Full history brings the tags the check compares against
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Require exactly one new CHANGELOG version
+        run: .github/scripts/check-changelog-version.sh pr
