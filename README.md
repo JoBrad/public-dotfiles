@@ -61,6 +61,11 @@ For detailed configuration and feature lists for each shell, see:
 
 See [CHANGELOG.md](./CHANGELOG.md) for a complete version history.
 
+## [1.4.1] - 2026-11-30
+
+### Fixed
+- `gfap` no longer prompts to delete a blank branch name for each local branch whose upstream is not gone
+
 ## [1.4.0] - 2026-11-30
 
 ### Added
